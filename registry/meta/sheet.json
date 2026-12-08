@@ -1,0 +1,10 @@
+{
+  "name": "sheet",
+  "type": "ui",
+  "title": "Sheet",
+  "description": "A side panel that slides in from the right, left or bottom, with a veil, focus trap and focus return.",
+  "category": "overlays",
+  "dependencies": ["radix-ui", "@phosphor-icons/react", "class-variance-authority"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/sheet.tsx"]
+}

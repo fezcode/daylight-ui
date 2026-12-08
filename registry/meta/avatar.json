@@ -1,0 +1,10 @@
+{
+  "name": "avatar",
+  "type": "ui",
+  "title": "Avatar",
+  "description": "A round picture with an initials fallback on a tint picked from the name, in three sizes, and an overlapping group.",
+  "category": "display",
+  "dependencies": ["radix-ui", "class-variance-authority"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/avatar.tsx"]
+}

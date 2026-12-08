@@ -1,0 +1,10 @@
+{
+  "name": "skeleton",
+  "type": "ui",
+  "title": "Skeleton",
+  "description": "A softly breathing placeholder for content that is still loading.",
+  "category": "feedback",
+  "dependencies": [],
+  "registryDependencies": ["utils"],
+  "files": ["ui/skeleton.tsx"]
+}

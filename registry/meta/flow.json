@@ -1,0 +1,10 @@
+{
+  "name": "flow",
+  "type": "ui",
+  "title": "Flow",
+  "description": "The slowly moving abstract colour field (WebGL) that Daylight surfaces are known for, with a CSS fallback.",
+  "category": "daylight",
+  "dependencies": [],
+  "registryDependencies": ["utils"],
+  "files": ["ui/flow.tsx"]
+}

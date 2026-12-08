@@ -1,0 +1,10 @@
+{
+  "name": "toggle-group",
+  "type": "ui",
+  "title": "Toggle group",
+  "description": "A segmented control for one choice or several, in quiet and outline styles and two sizes.",
+  "category": "forms",
+  "dependencies": ["radix-ui", "class-variance-authority"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/toggle-group.tsx"]
+}

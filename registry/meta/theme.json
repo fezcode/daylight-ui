@@ -1,0 +1,10 @@
+{
+  "name": "theme",
+  "type": "style",
+  "title": "Daylight theme",
+  "description": "Tokens, fonts, radii, motion and base styles for Tailwind v4. Import it after Tailwind.",
+  "category": "foundation",
+  "dependencies": ["@fontsource-variable/bricolage-grotesque", "@fontsource-variable/inter"],
+  "registryDependencies": [],
+  "files": ["styles/daylight.css"]
+}

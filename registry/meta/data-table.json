@@ -1,0 +1,10 @@
+{
+  "name": "data-table",
+  "type": "ui",
+  "title": "Data table",
+  "description": "A full table on TanStack Table with search, sortable headers, row selection, a column menu and pagination.",
+  "category": "display",
+  "dependencies": ["@tanstack/react-table", "@phosphor-icons/react"],
+  "registryDependencies": ["utils", "button", "checkbox", "dropdown-menu", "input", "table"],
+  "files": ["ui/data-table.tsx"]
+}

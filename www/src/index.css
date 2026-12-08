@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "../../registry/styles/daylight.css";
+
+/* Components and demos live outside the docs app's root. */
+@source "../../registry";
+
+/* The docs' own small extras. */
+@layer components {
+  .docs-code {
+    font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    tab-size: 2;
+  }
+}

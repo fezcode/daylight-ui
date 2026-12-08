@@ -1,0 +1,10 @@
+{
+  "name": "progress",
+  "type": "ui",
+  "title": "Progress",
+  "description": "A round accent bar that shows how far along something is, with an accessible value.",
+  "category": "feedback",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/progress.tsx"]
+}

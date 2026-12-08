@@ -1,0 +1,10 @@
+{
+  "name": "arrive",
+  "type": "ui",
+  "title": "Arrive",
+  "description": "A wrapper that eases its content in the first time it scrolls into view, visible at once under reduced motion.",
+  "category": "daylight",
+  "dependencies": [],
+  "registryDependencies": ["utils"],
+  "files": ["ui/arrive.tsx"]
+}

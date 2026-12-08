@@ -1,0 +1,10 @@
+{
+  "name": "label",
+  "type": "ui",
+  "title": "Label",
+  "description": "A caption for a form control that dims when the control is disabled.",
+  "category": "forms",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/label.tsx"]
+}

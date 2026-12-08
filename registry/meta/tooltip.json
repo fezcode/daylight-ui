@@ -1,0 +1,10 @@
+{
+  "name": "tooltip",
+  "type": "ui",
+  "title": "Tooltip",
+  "description": "A short ink label that appears on hover or keyboard focus, for icon buttons and terse controls.",
+  "category": "overlays",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/tooltip.tsx"]
+}

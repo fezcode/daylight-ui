@@ -1,0 +1,10 @@
+{
+  "name": "kbd",
+  "type": "ui",
+  "title": "Kbd",
+  "description": "Small key caps for keyboard shortcuts, alone or grouped into a combination.",
+  "category": "display",
+  "dependencies": [],
+  "registryDependencies": ["utils"],
+  "files": ["ui/kbd.tsx"]
+}

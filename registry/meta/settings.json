@@ -1,0 +1,29 @@
+{
+  "name": "settings",
+  "type": "block",
+  "title": "Settings",
+  "description": "A studio account settings page with profile, notifications, accent colour, two-step sign-in, devices, a danger zone and a save bar.",
+  "category": "blocks",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": [
+    "alert",
+    "avatar",
+    "badge",
+    "button",
+    "card",
+    "dialog",
+    "field",
+    "input",
+    "input-otp",
+    "item",
+    "label",
+    "mark",
+    "native-select",
+    "radio-group",
+    "switch",
+    "textarea",
+    "toast",
+    "utils"
+  ],
+  "files": ["blocks/settings.tsx"]
+}

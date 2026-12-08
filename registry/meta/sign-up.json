@@ -1,0 +1,10 @@
+{
+  "name": "sign-up",
+  "type": "block",
+  "title": "Sign up",
+  "description": "An invitation acceptance flow in three steps: the invitation code, the account details with a password strength hint, and a done screen.",
+  "category": "blocks",
+  "dependencies": ["react-hook-form", "@hookform/resolvers", "zod", "@phosphor-icons/react"],
+  "registryDependencies": ["utils", "button", "card", "empty", "flow", "form", "input", "input-otp", "mark", "progress"],
+  "files": ["blocks/sign-up.tsx"]
+}

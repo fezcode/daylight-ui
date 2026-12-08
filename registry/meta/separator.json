@@ -1,0 +1,10 @@
+{
+  "name": "separator",
+  "type": "ui",
+  "title": "Separator",
+  "description": "A horizontal or vertical hairline between pieces of content.",
+  "category": "display",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/separator.tsx"]
+}

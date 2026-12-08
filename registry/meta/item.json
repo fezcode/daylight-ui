@@ -1,0 +1,10 @@
+{
+  "name": "item",
+  "type": "ui",
+  "title": "Item",
+  "description": "A list row with media, a title, a line of detail and actions, for settings and lists.",
+  "category": "display",
+  "dependencies": ["radix-ui", "class-variance-authority"],
+  "registryDependencies": ["utils", "separator"],
+  "files": ["ui/item.tsx"]
+}

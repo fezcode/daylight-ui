@@ -1,0 +1,10 @@
+{
+  "name": "sign-in",
+  "type": "block",
+  "title": "Sign in",
+  "description": "A split sign-in page with a Flow surface beside a white card, password visibility toggle and invitation-only note.",
+  "category": "blocks",
+  "dependencies": ["react-hook-form", "@hookform/resolvers", "zod", "@phosphor-icons/react"],
+  "registryDependencies": ["button", "card", "checkbox", "flow", "form", "input", "input-group", "mark", "spinner"],
+  "files": ["blocks/sign-in.tsx"]
+}

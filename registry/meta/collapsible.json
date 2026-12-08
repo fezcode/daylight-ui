@@ -1,0 +1,10 @@
+{
+  "name": "collapsible",
+  "type": "ui",
+  "title": "Collapsible",
+  "description": "A section that opens and closes under its trigger, growing open calmly without measuring its height.",
+  "category": "display",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/collapsible.tsx"]
+}

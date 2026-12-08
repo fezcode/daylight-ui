@@ -1,0 +1,10 @@
+{
+  "name": "drawer",
+  "type": "ui",
+  "title": "Drawer",
+  "description": "A panel that rises from the bottom of the screen with a grab handle, swipe to close and a focus trap.",
+  "category": "overlays",
+  "dependencies": ["vaul"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/drawer.tsx"]
+}

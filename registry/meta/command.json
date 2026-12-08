@@ -1,0 +1,10 @@
+{
+  "name": "command",
+  "type": "ui",
+  "title": "Command",
+  "description": "A searchable list of pages and actions, on its own or as a palette in a dialog.",
+  "category": "navigation",
+  "dependencies": ["cmdk", "@phosphor-icons/react"],
+  "registryDependencies": ["utils", "dialog", "kbd"],
+  "files": ["ui/command.tsx"]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "button-group",
+  "type": "ui",
+  "title": "Button group",
+  "description": "Joins related buttons into one piece with square inner corners and hairlines between them.",
+  "category": "actions",
+  "dependencies": ["radix-ui", "class-variance-authority"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/button-group.tsx"]
+}

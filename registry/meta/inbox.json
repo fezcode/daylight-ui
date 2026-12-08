@@ -1,0 +1,24 @@
+{
+  "name": "inbox",
+  "type": "block",
+  "title": "Inbox",
+  "description": "A three-pane Drops inbox with folders, a searchable message list and a reading pane that collapses to one pane on phones.",
+  "category": "blocks",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "button-group",
+    "input",
+    "label",
+    "mark",
+    "resizable",
+    "scroll-area",
+    "textarea",
+    "toggle-group",
+    "tooltip",
+    "typography",
+    "utils"
+  ],
+  "files": ["blocks/inbox.tsx"]
+}

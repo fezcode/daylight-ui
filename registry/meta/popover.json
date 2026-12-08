@@ -1,0 +1,10 @@
+{
+  "name": "popover",
+  "type": "ui",
+  "title": "Popover",
+  "description": "A small white card that floats next to its trigger and closes on Escape or a click outside.",
+  "category": "overlays",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/popover.tsx"]
+}

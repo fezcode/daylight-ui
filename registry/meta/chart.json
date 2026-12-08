@@ -1,0 +1,10 @@
+{
+  "name": "chart",
+  "type": "ui",
+  "title": "Chart",
+  "description": "Recharts in Daylight colours with soft axes, a white tooltip and legend, and a hidden data table for screen readers.",
+  "category": "display",
+  "dependencies": ["recharts"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/chart.tsx"]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "resizable",
+  "type": "ui",
+  "title": "Resizable",
+  "description": "Panes split by a hairline you can drag or move with the arrow keys, with an optional round grip.",
+  "category": "display",
+  "dependencies": ["react-resizable-panels", "@phosphor-icons/react"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/resizable.tsx"]
+}

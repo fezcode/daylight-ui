@@ -1,0 +1,10 @@
+{
+  "name": "native-select",
+  "type": "ui",
+  "title": "Native select",
+  "description": "The browser's own select, styled like the input, for plain forms and phones.",
+  "category": "forms",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/native-select.tsx"]
+}

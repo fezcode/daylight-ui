@@ -1,0 +1,10 @@
+{
+  "name": "slider",
+  "type": "ui",
+  "title": "Slider",
+  "description": "A round track that fills with the accent, with one thumb for a value or several for a range.",
+  "category": "forms",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/slider.tsx"]
+}

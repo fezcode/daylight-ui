@@ -1,0 +1,10 @@
+{
+  "name": "accordion",
+  "type": "ui",
+  "title": "Accordion",
+  "description": "Rows of questions that open one answer at a time, or several, with a caret that turns.",
+  "category": "display",
+  "dependencies": ["radix-ui", "@phosphor-icons/react"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/accordion.tsx"]
+}

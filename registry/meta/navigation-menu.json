@@ -1,0 +1,10 @@
+{
+  "name": "navigation-menu",
+  "type": "ui",
+  "title": "Navigation menu",
+  "description": "A site header's row of chip links and triggers that open a panel of links under it.",
+  "category": "navigation",
+  "dependencies": ["radix-ui", "@phosphor-icons/react"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/navigation-menu.tsx"]
+}

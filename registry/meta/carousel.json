@@ -1,0 +1,10 @@
+{
+  "name": "carousel",
+  "type": "ui",
+  "title": "Carousel",
+  "description": "Slides that glide sideways or up and down, with round arrow buttons, dots and arrow-key control.",
+  "category": "display",
+  "dependencies": ["embla-carousel-react", "@phosphor-icons/react"],
+  "registryDependencies": ["utils", "button"],
+  "files": ["ui/carousel.tsx"]
+}

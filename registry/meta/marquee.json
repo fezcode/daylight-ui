@@ -1,0 +1,10 @@
+{
+  "name": "marquee",
+  "type": "ui",
+  "title": "Marquee",
+  "description": "The dark strip with an endlessly scrolling row of big words and shape bullets, paused on hover and still under reduced motion.",
+  "category": "daylight",
+  "dependencies": [],
+  "registryDependencies": ["utils"],
+  "files": ["ui/marquee.tsx"]
+}

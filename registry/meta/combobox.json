@@ -1,0 +1,10 @@
+{
+  "name": "combobox",
+  "type": "ui",
+  "title": "Combobox",
+  "description": "A select you can search, for one value or several shown as removable badges.",
+  "category": "forms",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["utils", "badge", "command", "popover"],
+  "files": ["ui/combobox.tsx"]
+}

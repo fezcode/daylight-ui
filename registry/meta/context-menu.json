@@ -1,0 +1,10 @@
+{
+  "name": "context-menu",
+  "type": "ui",
+  "title": "Context menu",
+  "description": "The dropdown menu's card of actions, opened with a right-click or the menu key where you point.",
+  "category": "overlays",
+  "dependencies": ["radix-ui", "@phosphor-icons/react"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/context-menu.tsx"]
+}

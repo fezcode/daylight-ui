@@ -1,0 +1,10 @@
+{
+  "name": "radio-group",
+  "type": "ui",
+  "title": "Radio group",
+  "description": "One choice from a short list, with round radios that fill with the accent.",
+  "category": "forms",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/radio-group.tsx"]
+}

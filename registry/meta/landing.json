@@ -1,0 +1,10 @@
+{
+  "name": "landing",
+  "type": "block",
+  "title": "Landing page",
+  "description": "The fezcode.studio landing page: a header with a phone menu, a Flow hero, one tile per app, three steps, the dark strip and a footer.",
+  "category": "blocks",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["arrive", "badge", "button", "card", "chip", "flow", "mark", "marquee", "shapes", "sheet", "tile", "window"],
+  "files": ["blocks/landing.tsx"]
+}

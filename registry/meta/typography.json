@@ -1,0 +1,10 @@
+{
+  "name": "typography",
+  "type": "ui",
+  "title": "Typography",
+  "description": "A Prose wrapper that styles rendered Markdown in Daylight, plus heading, lead and muted text pieces.",
+  "category": "display",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/typography.tsx"]
+}

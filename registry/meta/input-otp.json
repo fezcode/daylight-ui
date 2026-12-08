@@ -1,0 +1,10 @@
+{
+  "name": "input-otp",
+  "type": "ui",
+  "title": "Input OTP",
+  "description": "A one-time code field with a square slot per character that types, pastes and autofills like a normal input.",
+  "category": "forms",
+  "dependencies": ["input-otp"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/input-otp.tsx"]
+}

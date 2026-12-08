@@ -1,0 +1,10 @@
+{
+  "name": "toast",
+  "type": "ui",
+  "title": "Toast",
+  "description": "Quiet notifications in the corner, shown with toast() from anywhere once a Toaster is on the page.",
+  "category": "feedback",
+  "dependencies": ["radix-ui", "@phosphor-icons/react"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/toast.tsx"]
+}

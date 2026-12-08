@@ -1,0 +1,10 @@
+{
+  "name": "input",
+  "type": "ui",
+  "title": "Input",
+  "description": "A single-line text field with an accent focus ring, an invalid state and a styled file picker.",
+  "category": "forms",
+  "dependencies": [],
+  "registryDependencies": ["utils"],
+  "files": ["ui/input.tsx"]
+}

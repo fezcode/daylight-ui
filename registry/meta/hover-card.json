@@ -1,0 +1,10 @@
+{
+  "name": "hover-card",
+  "type": "ui",
+  "title": "Hover card",
+  "description": "A preview card that eases in when you rest the pointer on a link or focus it.",
+  "category": "overlays",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/hover-card.tsx"]
+}

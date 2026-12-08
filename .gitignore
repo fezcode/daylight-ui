@@ -1,0 +1,8 @@
+node_modules/
+dist/
+e2e/.work/
+e2e/shots/
+e2e/app.png
+*.log
+public/r/
+e2e/block-*.png

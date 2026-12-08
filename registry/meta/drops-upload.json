@@ -1,0 +1,10 @@
+{
+  "name": "drops-upload",
+  "type": "block",
+  "title": "Drops upload",
+  "description": "The Drops page: storage meter, a Flow drop zone that surges while a file is held over it, uploads with progress, and the current drops.",
+  "category": "blocks",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["utils", "badge", "button", "dropdown-menu", "empty", "flow", "item", "mark", "progress", "toast"],
+  "files": ["blocks/drops-upload.tsx"]
+}

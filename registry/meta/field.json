@@ -1,0 +1,10 @@
+{
+  "name": "field",
+  "type": "ui",
+  "title": "Field",
+  "description": "A form field with a label, hint and error that wires ids and aria attributes to its control.",
+  "category": "forms",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils", "label"],
+  "files": ["ui/field.tsx"]
+}

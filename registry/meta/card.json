@@ -1,0 +1,10 @@
+{
+  "name": "card",
+  "type": "ui",
+  "title": "Card",
+  "description": "A white rounded panel with a header, title, description, content, footer and a top-right action slot.",
+  "category": "display",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/card.tsx"]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "select",
+  "type": "ui",
+  "title": "Select",
+  "description": "A labelled picker that opens a white menu of options, with groups and a check on the chosen one.",
+  "category": "forms",
+  "dependencies": ["radix-ui", "@phosphor-icons/react"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/select.tsx"]
+}

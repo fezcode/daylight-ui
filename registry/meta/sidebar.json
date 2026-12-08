@@ -1,0 +1,10 @@
+{
+  "name": "sidebar",
+  "type": "ui",
+  "title": "Sidebar",
+  "description": "An app-shell sidebar that collapses to an icon rail, remembers its state, toggles with Ctrl+B and becomes a sheet on phones.",
+  "category": "navigation",
+  "dependencies": ["radix-ui", "@phosphor-icons/react"],
+  "registryDependencies": ["utils", "button", "separator", "sheet", "tooltip"],
+  "files": ["ui/sidebar.tsx"]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "table",
+  "type": "ui",
+  "title": "Table",
+  "description": "A semantic table on a white panel with quiet headers, hairline rows and a soft hover.",
+  "category": "display",
+  "dependencies": [],
+  "registryDependencies": ["utils"],
+  "files": ["ui/table.tsx"]
+}

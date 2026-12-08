@@ -1,0 +1,10 @@
+{
+  "name": "menubar",
+  "type": "ui",
+  "title": "Menubar",
+  "description": "An app's row of menus, like File, Edit and View, that you can walk across with the arrow keys.",
+  "category": "navigation",
+  "dependencies": ["radix-ui", "@phosphor-icons/react"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/menubar.tsx"]
+}

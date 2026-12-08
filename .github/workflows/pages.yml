@@ -1,0 +1,59 @@
+name: Docs and registry
+
+# Builds the docs, the registry and the CLI tarball, and publishes them with
+# GitHub Pages. As a project site of the fezcode account it is served at
+# https://fezcode.com/daylight-ui/ (the account's custom domain).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      # Nothing ships unless the types, the tests and the registry all check out.
+      - name: Check
+        run: |
+          npm run typecheck
+          npm test
+          npm run build:registry
+          npm run test:registry
+
+      - name: Build the site
+        env:
+          REGISTRY_URL: https://fezcode.com/daylight-ui
+          DOCS_BASE: /daylight-ui/
+        run: npm run build:site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

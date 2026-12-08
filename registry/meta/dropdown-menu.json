@@ -1,0 +1,10 @@
+{
+  "name": "dropdown-menu",
+  "type": "ui",
+  "title": "Dropdown menu",
+  "description": "A card of actions, checkboxes, choices and submenus that drops from a trigger and works from the keyboard.",
+  "category": "overlays",
+  "dependencies": ["radix-ui", "@phosphor-icons/react"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/dropdown-menu.tsx"]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "utils",
+  "type": "lib",
+  "title": "Utilities",
+  "description": "The cn() helper every component uses to merge class names.",
+  "category": "foundation",
+  "dependencies": ["clsx", "tailwind-merge"],
+  "registryDependencies": [],
+  "files": ["lib/utils.ts"]
+}

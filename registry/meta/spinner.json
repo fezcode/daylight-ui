@@ -1,0 +1,10 @@
+{
+  "name": "spinner",
+  "type": "ui",
+  "title": "Spinner",
+  "description": "A calm loading ring with a gap that turns slowly and announces itself as a status.",
+  "category": "feedback",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/spinner.tsx"]
+}

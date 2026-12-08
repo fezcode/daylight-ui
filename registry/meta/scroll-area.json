@@ -1,0 +1,10 @@
+{
+  "name": "scroll-area",
+  "type": "ui",
+  "title": "Scroll area",
+  "description": "A scrolling box with slim, rounded scrollbars for vertical and horizontal content.",
+  "category": "display",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/scroll-area.tsx"]
+}

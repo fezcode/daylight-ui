@@ -1,0 +1,461 @@
+/* Daylight UI theme: the fezcode.studio "Daylight" design for Tailwind v4.
+   Import after Tailwind:  @import "tailwindcss";  @import "./styles/daylight.css";
+
+   Bright, rounded, product-first. Paper and ink, one strong colour per app with
+   a tint of it, Bricolage Grotesque for display and Inter for everything else.
+   Motion is slow and ambient, never carries meaning, and stops entirely under
+   prefers-reduced-motion. */
+
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/inter";
+
+:root {
+  /* Surfaces */
+  --paper: #faf9f6; /* the page */
+  --panel: #ffffff; /* cards, dialogs, menus */
+  --sunken: #f2f0eb; /* wells, quiet buttons, skeletons */
+  --wash: rgba(22, 19, 15, 0.055); /* chips, hover on paper */
+  --wash-strong: rgba(22, 19, 15, 0.11);
+  --line: rgba(22, 19, 15, 0.1);
+
+  /* Text */
+  --ink: #16130f; /* text and primary buttons */
+  --ink-hover: #38312a;
+  --soft: #6c655d; /* secondary text */
+  --on-ink: #ffffff;
+
+  /* One colour per app: a strong tone, a tint of it, and readable text on the tint. */
+  --terra: #c96442;
+  --terra-tint: #f7dfd3;
+  --terra-ink: #8a3d22;
+  --sage: #3f7a5c;
+  --sage-tint: #dcebe1;
+  --sage-ink: #28543d;
+  --brass: #e3b65b;
+  --brass-deep: #a87a24;
+  --brass-tint: #f6e9cc;
+  --brass-ink: #6e4f12;
+  --indigo: #4a54c9;
+  --indigo-tint: #e2e4fa;
+  --indigo-ink: #2f3693;
+  --danger: #b3261e;
+  --danger-tint: #f9dedc;
+  --danger-ink: #8c1d18;
+
+  /* The accent a subtree uses. Sage by default, like fezcodex Studio. */
+  --accent: var(--sage);
+  --accent-tint: var(--sage-tint);
+  --accent-ink: var(--sage-ink);
+}
+
+[data-accent="terra"] {
+  --accent: var(--terra);
+  --accent-tint: var(--terra-tint);
+  --accent-ink: var(--terra-ink);
+}
+[data-accent="sage"] {
+  --accent: var(--sage);
+  --accent-tint: var(--sage-tint);
+  --accent-ink: var(--sage-ink);
+}
+[data-accent="brass"] {
+  --accent: var(--brass-deep);
+  --accent-tint: var(--brass-tint);
+  --accent-ink: var(--brass-ink);
+}
+[data-accent="indigo"] {
+  --accent: var(--indigo);
+  --accent-tint: var(--indigo-tint);
+  --accent-ink: var(--indigo-ink);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-sunken: var(--sunken);
+  --color-wash: var(--wash);
+  --color-wash-strong: var(--wash-strong);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
+  --color-soft: var(--soft);
+  --color-on-ink: var(--on-ink);
+
+  --color-terra: var(--terra);
+  --color-terra-tint: var(--terra-tint);
+  --color-terra-ink: var(--terra-ink);
+  --color-sage: var(--sage);
+  --color-sage-tint: var(--sage-tint);
+  --color-sage-ink: var(--sage-ink);
+  --color-brass: var(--brass);
+  --color-brass-deep: var(--brass-deep);
+  --color-brass-tint: var(--brass-tint);
+  --color-brass-ink: var(--brass-ink);
+  --color-indigo: var(--indigo);
+  --color-indigo-tint: var(--indigo-tint);
+  --color-indigo-ink: var(--indigo-ink);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+  --color-danger-ink: var(--danger-ink);
+
+  --color-accent: var(--accent);
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-display: "Bricolage Grotesque Variable", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Shape: tiles 32, cards 20, controls 14, chips and pills fully round. */
+  --radius-tile: 32px;
+  --radius-card: 20px;
+  --radius-control: 14px;
+  --radius-small: 10px;
+
+  --ease-day: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-float: 0 24px 44px -20px rgba(22, 19, 15, 0.28);
+  --shadow-pop: 0 18px 40px -16px rgba(22, 19, 15, 0.3), 0 0 0 1px rgba(22, 19, 15, 0.06);
+
+  --tracking-display: -0.04em;
+
+  --animate-day-in: day-in 220ms var(--ease-day);
+  --animate-day-out: day-out 160ms ease-in forwards;
+  --animate-day-fade-in: day-fade-in 220ms var(--ease-day);
+  --animate-day-fade-out: day-fade-out 160ms ease-in forwards;
+  --animate-day-rise: day-rise 320ms var(--ease-day);
+  --animate-day-slide-in: day-slide-in 360ms var(--ease-day);
+  --animate-day-slide-out: day-slide-out 220ms ease-in forwards;
+  --animate-day-breathe: day-breathe 1.8s ease-in-out infinite;
+  --animate-day-down: day-down 260ms var(--ease-day);
+  --animate-day-up: day-up 200ms ease-in;
+
+  @keyframes day-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.97);
+    }
+  }
+  @keyframes day-out {
+    to {
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+    }
+  }
+  @keyframes day-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes day-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes day-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+    }
+  }
+  @keyframes day-slide-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes day-slide-out {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes day-breathe {
+    50% {
+      opacity: 0.55;
+    }
+  }
+  @keyframes day-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes day-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+/* Daylight's signature motion: the parts of Shapes, Marquee and Mark. Kept here,
+   not in the components, so pages work under a strict Content-Security-Policy
+   (no inline <style>). Loops are 5 to 64 seconds; everything reads as a still. */
+@layer components {
+  [data-slot="shapes"] .s-ring {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    opacity: 0.35;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  [data-slot="shapes"] .s-spin {
+    stroke-dasharray: 3 14;
+    stroke-linecap: round;
+    animation: day-spin 40s linear infinite;
+  }
+  [data-slot="shapes"] .s-spin.s-back {
+    animation-duration: 64s;
+    animation-direction: reverse;
+    stroke-dasharray: 60 22;
+    opacity: 0.22;
+  }
+  [data-slot="shapes"] .s-blob {
+    fill: currentColor;
+    opacity: 0.16;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: day-float 11s ease-in-out infinite;
+  }
+  [data-slot="shapes"] .s-blob.s-b2 {
+    animation-duration: 15s;
+    animation-delay: -6s;
+    opacity: 0.11;
+  }
+  [data-slot="shapes"] .s-blob.s-b3 {
+    animation-duration: 13s;
+    animation-delay: -3s;
+    opacity: 0.13;
+  }
+  [data-slot="shapes"] .s-fall {
+    fill: currentColor;
+    opacity: 0;
+    animation: day-fall 4.8s cubic-bezier(0.5, 0, 0.9, 0.6) infinite;
+  }
+  [data-slot="shapes"] .s-f2,
+  [data-slot="shapes"] .s-r2 {
+    animation-delay: -1.6s;
+  }
+  [data-slot="shapes"] .s-f3,
+  [data-slot="shapes"] .s-r3 {
+    animation-delay: -3.2s;
+  }
+  [data-slot="shapes"] .s-ripple {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: day-ripple 4.8s ease-out infinite;
+  }
+  [data-slot="shapes"] .s-trunk,
+  [data-slot="shapes"] .s-fork {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  [data-slot="shapes"] .s-trunk {
+    opacity: 0.22;
+  }
+  [data-slot="shapes"] .s-fork {
+    opacity: 0.45;
+    stroke-dasharray: 520;
+    animation: day-fork 9s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+  }
+  [data-slot="shapes"] .s-node {
+    fill: currentColor;
+    opacity: 0.55;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: day-node 9s cubic-bezier(0.2, 0.8, 0.2, 1) infinite both;
+  }
+  [data-slot="shapes"] .s-n2 {
+    animation-delay: 0.9s;
+  }
+  [data-slot="shapes"] .s-n3 {
+    animation-delay: 1.8s;
+  }
+  [data-slot="shapes"] .s-n4 {
+    animation-delay: 2.7s;
+  }
+
+  [data-slot="marquee-track"] {
+    animation: day-marquee var(--marquee-duration, 36s) linear infinite;
+  }
+  [data-slot="marquee"]:hover [data-slot="marquee-track"] {
+    animation-play-state: paused;
+  }
+
+  [data-slot="mark"] {
+    --mark-r: calc(var(--mark-size, 24px) / 3);
+    width: var(--mark-size, 24px);
+    height: var(--mark-size, 24px);
+    border-radius: var(--mark-r);
+    background: var(--terra);
+    animation: day-mark 9s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="shapes"] *,
+    [data-slot="marquee-track"],
+    [data-slot="mark"] {
+      animation: none !important;
+    }
+    /* Still pictures that still read: drops visible mid-fall, one ripple. */
+    [data-slot="shapes"] .s-fall {
+      opacity: 0.45;
+    }
+    [data-slot="shapes"] .s-ripple.s-r1 {
+      opacity: 0.3;
+    }
+  }
+}
+
+@keyframes day-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes day-float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-14px, 18px) scale(1.08);
+  }
+}
+@keyframes day-fall {
+  0% {
+    transform: translateY(-70px);
+    opacity: 0;
+  }
+  12%,
+  78% {
+    opacity: 0.45;
+  }
+  88%,
+  100% {
+    transform: translateY(150px);
+    opacity: 0;
+  }
+}
+@keyframes day-ripple {
+  0%,
+  80% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  84% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes day-fork {
+  0%,
+  64% {
+    stroke-dashoffset: 0;
+  }
+  74%,
+  78% {
+    stroke-dashoffset: 520;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes day-node {
+  0%,
+  62% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  70%,
+  84% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  92%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+}
+@keyframes day-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes day-mark {
+  0%,
+  22% {
+    border-radius: var(--mark-r);
+    transform: rotate(0);
+    background: var(--terra);
+  }
+  33%,
+  55% {
+    border-radius: 50%;
+    transform: rotate(90deg);
+    background: var(--sage);
+  }
+  66%,
+  88% {
+    border-radius: 50% 50% var(--mark-r) 50%;
+    transform: rotate(225deg);
+    background: var(--brass);
+  }
+  100% {
+    border-radius: var(--mark-r);
+    transform: rotate(360deg);
+    background: var(--terra);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

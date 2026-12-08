@@ -1,0 +1,10 @@
+{
+  "name": "switch",
+  "type": "ui",
+  "title": "Switch",
+  "description": "An on/off toggle that fills with the accent colour.",
+  "category": "forms",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/switch.tsx"]
+}

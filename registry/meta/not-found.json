@@ -1,0 +1,10 @@
+{
+  "name": "not-found",
+  "type": "block",
+  "title": "Not found page",
+  "description": "A 404 page on a Flow ink surface with drifting shapes, a search that narrows the suggested pages, and buttons back home.",
+  "category": "blocks",
+  "dependencies": ["@phosphor-icons/react"],
+  "registryDependencies": ["arrive", "button", "chip", "flow", "input-group", "item", "mark", "shapes", "sheet"],
+  "files": ["blocks/not-found.tsx"]
+}

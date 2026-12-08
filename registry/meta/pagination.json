@@ -1,0 +1,10 @@
+{
+  "name": "pagination",
+  "type": "ui",
+  "title": "Pagination",
+  "description": "Page links in a row with previous and next, the current page in ink and an ellipsis for the pages between.",
+  "category": "navigation",
+  "dependencies": ["radix-ui", "@phosphor-icons/react"],
+  "registryDependencies": ["utils", "button"],
+  "files": ["ui/pagination.tsx"]
+}

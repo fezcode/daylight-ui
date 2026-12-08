@@ -1,0 +1,10 @@
+{
+  "name": "button",
+  "type": "ui",
+  "title": "Button",
+  "description": "Actions in ink, quiet, light, accent, outline, danger and link styles, in four sizes.",
+  "category": "actions",
+  "dependencies": ["radix-ui", "class-variance-authority"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/button.tsx"]
+}

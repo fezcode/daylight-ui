@@ -1,0 +1,10 @@
+{
+  "name": "badge",
+  "type": "ui",
+  "title": "Badge",
+  "description": "A round pill for status and labels in neutral, accent, the four app colours, danger, ink and light.",
+  "category": "display",
+  "dependencies": ["radix-ui", "class-variance-authority"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/badge.tsx"]
+}

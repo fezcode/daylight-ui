@@ -1,0 +1,10 @@
+{
+  "name": "calendar",
+  "type": "ui",
+  "title": "Calendar",
+  "description": "A month grid with round days for picking one date, several dates or a range.",
+  "category": "forms",
+  "dependencies": ["react-day-picker", "@phosphor-icons/react"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/calendar.tsx"]
+}

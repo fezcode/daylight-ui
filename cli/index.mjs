@@ -1,0 +1,283 @@
+#!/usr/bin/env node
+// daylight: copy Daylight UI components into your project, shadcn-style.
+//
+//   daylight init [--registry <url|dir>] [--yes] [--no-install]
+//   daylight add <name...> | --all [--blocks] [--overwrite] [--dry-run] [--no-install]
+//   daylight list
+//
+// Components are copied as source you own. Imports are rewritten to your
+// project's "@/" alias if it has one, otherwise to relative paths.
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const CONFIG = 'daylight.json';
+const DEFAULT_REGISTRY = process.env.DAYLIGHT_REGISTRY || 'https://fezcode.com/daylight-ui/r';
+
+const c = {
+  dim: (s) => `\x1b[2m${s}\x1b[0m`,
+  bold: (s) => `\x1b[1m${s}\x1b[0m`,
+  green: (s) => `\x1b[32m${s}\x1b[0m`,
+  yellow: (s) => `\x1b[33m${s}\x1b[0m`,
+  red: (s) => `\x1b[31m${s}\x1b[0m`,
+};
+const say = (...a) => console.log(...a);
+const fail = (msg) => {
+  console.error(c.red('daylight: ') + msg);
+  process.exit(1);
+};
+
+function parseArgs(argv) {
+  const args = { _: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a.startsWith('--')) {
+      const [k, v] = a.slice(2).split('=');
+      if (v !== undefined) args[k] = v;
+      else if (['registry', 'cwd'].includes(k)) args[k] = argv[++i];
+      else args[k] = true;
+    } else args._.push(a);
+  }
+  return args;
+}
+
+// ------------------------------------------------------------------ registry
+/** Reads registry JSON from a URL or a local directory. */
+async function readRegistry(source, name) {
+  const file = `${name}.json`;
+  if (/^https?:\/\//.test(source)) {
+    const url = `${source.replace(/\/$/, '')}/${file}`;
+    let res;
+    try {
+      res = await fetch(url);
+    } catch (e) {
+      fail(`cannot reach the registry at ${url} (${e.message})`);
+    }
+    if (res.status === 404) return null;
+    if (!res.ok) fail(`${url}: ${res.status} ${res.statusText}`);
+    return res.json();
+  }
+  const abs = path.resolve(source, file);
+  if (!fs.existsSync(abs)) return null;
+  return JSON.parse(fs.readFileSync(abs, 'utf8'));
+}
+
+/** A dependency may be a name or a URL ending in /<name>.json; resolve against our registry either way. */
+const depName = (d) => (/\.json$/.test(d) ? path.posix.basename(new URL(d, 'http://x/').pathname, '.json') : d);
+
+/** Items in install order: dependencies first, each once. */
+async function resolve(source, names) {
+  const seen = new Map();
+  const order = [];
+  async function visit(name, from) {
+    if (seen.has(name)) return;
+    seen.set(name, true);
+    const item = await readRegistry(source, name);
+    if (!item) fail(`no component called "${name}"${from ? ` (needed by ${from})` : ''}. Run "daylight list".`);
+    for (const d of item.registryDependencies || []) await visit(depName(d), name);
+    order.push(item);
+  }
+  for (const n of names) await visit(n);
+  return order;
+}
+
+// ------------------------------------------------------------------ project
+function readJSON(file) {
+  try {
+    // tsconfig files may contain comments and trailing commas.
+    const text = fs.readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\/|(^|[^:"'])\/\/.*$/gm, '$1').replace(/,(\s*[}\]])/g, '$1');
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+function detectAlias(cwd) {
+  for (const f of ['tsconfig.json', 'tsconfig.app.json', 'jsconfig.json']) {
+    const cfg = readJSON(path.join(cwd, f));
+    const paths = cfg?.compilerOptions?.paths;
+    if (paths && paths['@/*']) return true;
+  }
+  return false;
+}
+
+function detectPackageManager(cwd) {
+  if (fs.existsSync(path.join(cwd, 'pnpm-lock.yaml'))) return 'pnpm';
+  if (fs.existsSync(path.join(cwd, 'yarn.lock'))) return 'yarn';
+  if (fs.existsSync(path.join(cwd, 'bun.lockb')) || fs.existsSync(path.join(cwd, 'bun.lock'))) return 'bun';
+  return 'npm';
+}
+
+function loadConfig(cwd) {
+  const file = path.join(cwd, CONFIG);
+  if (!fs.existsSync(file)) fail(`no ${CONFIG} here. Run "daylight init" first.`);
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+/** Where a registry file goes in this project. */
+function targetFor(cfg, file) {
+  const base = path.posix.basename(file.path);
+  switch (file.type) {
+    case 'registry:ui':
+      return path.posix.join(cfg.paths.components, base);
+    case 'registry:lib':
+      return path.posix.join(cfg.paths.lib, base);
+    case 'registry:hook':
+      return path.posix.join(cfg.paths.hooks, base);
+    case 'registry:component':
+      return path.posix.join(cfg.paths.blocks || path.posix.join(path.posix.dirname(cfg.paths.components), 'blocks'), base);
+    default:
+      if (file.target) return file.target.startsWith('src/styles/') ? path.posix.join(cfg.paths.styles, base) : file.target;
+      return path.posix.join(cfg.paths.styles, base);
+  }
+}
+
+/** Rewrite "@/components/ui/x", "@/lib/x", "@/hooks/x" for this project. */
+function rewriteImports(cfg, content, target) {
+  const dirs = { 'components/ui': cfg.paths.components, lib: cfg.paths.lib, hooks: cfg.paths.hooks };
+  return content.replace(/(['"])@\/(components\/ui|lib|hooks)\/([^'"]+)\1/g, (_, q, kind, rest) => {
+    const dest = path.posix.join(dirs[kind], rest);
+    if (cfg.importStyle === 'alias' && dest.startsWith('src/')) return `${q}@/${dest.slice(4)}${q}`;
+    let rel = path.posix.relative(path.posix.dirname(target), dest);
+    if (!rel.startsWith('.')) rel = './' + rel;
+    return `${q}${rel}${q}`;
+  });
+}
+
+// npm package names (optionally scoped, optionally with a version range). The
+// names come from the registry and, on Windows, reach a shell: anything else is
+// refused rather than run.
+const PACKAGE_NAME = /^(@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*(@[a-zA-Z0-9.^~<>=*|+ -]+)?$/;
+
+function install(cwd, pkgs, args) {
+  const unsafe = pkgs.filter((p) => !PACKAGE_NAME.test(p) || /[;&|`$<>"']/.test(p.replace(/@[^@]*$/, '')));
+  if (unsafe.length) fail(`the registry asked to install something that is not a package name: ${unsafe.join(', ')}`);
+  const pkg = readJSON(path.join(cwd, 'package.json')) || {};
+  const have = { ...pkg.dependencies, ...pkg.devDependencies };
+  const missing = [...new Set(pkgs)].filter((p) => !have[p]);
+  if (!missing.length) return;
+  if (args['no-install'] || args['dry-run']) {
+    say(c.dim(`  would install: ${missing.join(' ')}`));
+    return;
+  }
+  const pm = detectPackageManager(cwd);
+  const verb = pm === 'npm' ? 'install' : 'add';
+  say(c.dim(`  ${pm} ${verb} ${missing.join(' ')}`));
+  const r = spawnSync(pm, [verb, ...missing], { cwd, stdio: 'inherit', shell: process.platform === 'win32' });
+  if (r.status !== 0) fail(`${pm} ${verb} failed`);
+}
+
+async function addItems(cwd, cfg, names, args) {
+  const items = await resolve(cfg.registry, names);
+  const pkgs = [];
+  let wrote = 0;
+  for (const item of items) {
+    for (const file of item.files) {
+      const target = targetFor(cfg, file);
+      const abs = path.join(cwd, target);
+      const content = rewriteImports(cfg, file.content, target);
+      if (fs.existsSync(abs)) {
+        const same = fs.readFileSync(abs, 'utf8').replace(/\r\n/g, '\n') === content;
+        if (same) continue;
+        if (!args.overwrite) {
+          say(`  ${c.yellow('skip')} ${target} ${c.dim('(exists, differs; --overwrite to replace)')}`);
+          continue;
+        }
+      }
+      if (args['dry-run']) say(`  ${c.dim('would write')} ${target}`);
+      else {
+        fs.mkdirSync(path.dirname(abs), { recursive: true });
+        fs.writeFileSync(abs, content);
+        say(`  ${c.green('write')} ${target}`);
+      }
+      wrote++;
+    }
+    pkgs.push(...(item.dependencies || []));
+  }
+  install(cwd, pkgs, args);
+  return { items, wrote };
+}
+
+// ------------------------------------------------------------------ commands
+async function init(cwd, args) {
+  if (!fs.existsSync(path.join(cwd, 'package.json'))) fail('no package.json here. Run this in your project folder.');
+  const src = fs.existsSync(path.join(cwd, 'src')) ? 'src' : '.';
+  const cssCandidates = ['index.css', 'app.css', 'globals.css', 'styles.css', 'main.css'].map((f) => path.posix.join(src, f));
+  const css = cssCandidates.find((f) => fs.existsSync(path.join(cwd, f))) || path.posix.join(src, 'index.css');
+  const cfg = {
+    $schema: 'https://daylight.fezcode.studio/schema.json',
+    registry: args.registry ? (/^https?:/.test(args.registry) ? args.registry : path.resolve(args.registry)) : DEFAULT_REGISTRY,
+    importStyle: detectAlias(cwd) ? 'alias' : 'relative',
+    css,
+    paths: {
+      components: path.posix.join(src, 'components/ui'),
+      lib: path.posix.join(src, 'lib'),
+      hooks: path.posix.join(src, 'hooks'),
+      blocks: path.posix.join(src, 'components/blocks'),
+      styles: path.posix.join(src, 'styles'),
+    },
+  };
+  const file = path.join(cwd, CONFIG);
+  if (fs.existsSync(file) && !args.yes && !args.overwrite) fail(`${CONFIG} already exists (use --yes to replace it).`);
+  fs.writeFileSync(file, JSON.stringify(cfg, null, 2) + '\n');
+  say(`${c.green('✓')} wrote ${CONFIG} ${c.dim(`(imports: ${cfg.importStyle}, registry: ${cfg.registry})`)}`);
+
+  await addItems(cwd, cfg, ['theme', 'utils'], { ...args, overwrite: true });
+
+  // Wire the theme into the stylesheet, after Tailwind.
+  const cssAbs = path.join(cwd, css);
+  const themeImport = `@import "./${path.posix.relative(path.posix.dirname(css), path.posix.join(cfg.paths.styles, 'daylight.css'))}";`;
+  let text = fs.existsSync(cssAbs) ? fs.readFileSync(cssAbs, 'utf8') : '';
+  if (!text.includes('daylight.css')) {
+    if (!/@import\s+["']tailwindcss["']/.test(text)) text = `@import "tailwindcss";\n${text}`;
+    text = text.replace(/(@import\s+["']tailwindcss["'];?)/, `$1\n${themeImport}`);
+    fs.mkdirSync(path.dirname(cssAbs), { recursive: true });
+    fs.writeFileSync(cssAbs, text);
+    say(`${c.green('✓')} added the Daylight theme to ${css}`);
+  }
+  install(cwd, ['tailwindcss'], args);
+  say(`\n${c.bold('Ready.')} Add components with ${c.bold('daylight add button dialog')} or ${c.bold('daylight add --all')}.`);
+  say(c.dim('Tailwind v4 must be set up in your bundler (for Vite: @tailwindcss/vite).'));
+}
+
+async function add(cwd, args) {
+  const cfg = loadConfig(cwd);
+  let names = args._.slice(1);
+  if (args.all) {
+    const index = await readRegistry(cfg.registry, 'registry');
+    if (!index) fail('the registry has no index (registry.json).');
+    names = index.items.filter((i) => i.type === 'registry:ui' || (args.blocks && i.type === 'registry:block')).map((i) => i.name);
+  }
+  if (!names.length) fail('say which components to add, e.g. "daylight add button", or use --all.');
+  const { items, wrote } = await addItems(cwd, cfg, names, args);
+  say(`${c.green('✓')} ${items.length} item(s) resolved, ${wrote} file(s) ${args['dry-run'] ? 'would change' : 'written'}.`);
+}
+
+async function list(cwd) {
+  const file = path.join(cwd, CONFIG);
+  const registry = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).registry : DEFAULT_REGISTRY;
+  const index = await readRegistry(registry, 'registry');
+  if (!index) fail(`no registry index at ${registry}`);
+  const groups = {};
+  for (const i of index.items) (groups[i.meta?.category || 'other'] ||= []).push(i);
+  for (const [cat, items] of Object.entries(groups)) {
+    say(c.bold(cat));
+    for (const i of items) say(`  ${i.name.padEnd(16)} ${c.dim(i.description)}`);
+  }
+}
+
+const args = parseArgs(process.argv.slice(2));
+const cwd = path.resolve(args.cwd || process.cwd());
+const cmd = args._[0];
+const help = `daylight: Daylight UI components, copied into your project.
+
+  daylight init [--registry <url|dir>] [--yes]   set up the theme and helpers
+  daylight add <name...> | --all [--blocks]      copy components (and blocks) in
+       [--overwrite] [--dry-run] [--no-install]
+  daylight list                                  show what's available`;
+
+if (cmd === 'init') await init(cwd, args);
+else if (cmd === 'add') await add(cwd, args);
+else if (cmd === 'list') await list(cwd);
+else if (!cmd || args.help || cmd === 'help') say(help);
+else fail(`unknown command "${cmd}".\n\n${help}`);

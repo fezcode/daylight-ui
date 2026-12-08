@@ -1,0 +1,10 @@
+{
+  "name": "empty",
+  "type": "ui",
+  "title": "Empty",
+  "description": "An empty state with a soft icon or abstract shapes, a display title, a line of copy and actions.",
+  "category": "display",
+  "dependencies": ["radix-ui", "class-variance-authority"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/empty.tsx"]
+}

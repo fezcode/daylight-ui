@@ -1,0 +1,10 @@
+{
+  "name": "shapes",
+  "type": "ui",
+  "title": "Shapes",
+  "description": "The decorative SVG layer behind a tile: orbiting rings, falling drops, a branching line or floating blobs, slow and still under reduced motion.",
+  "category": "daylight",
+  "dependencies": [],
+  "registryDependencies": ["utils"],
+  "files": ["ui/shapes.tsx"]
+}

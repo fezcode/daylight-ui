@@ -1,0 +1,10 @@
+{
+  "name": "breadcrumb",
+  "type": "ui",
+  "title": "Breadcrumb",
+  "description": "A trail of links to the pages above the current one, with a caret between steps and an ellipsis for hidden ones.",
+  "category": "navigation",
+  "dependencies": ["radix-ui", "@phosphor-icons/react"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/breadcrumb.tsx"]
+}

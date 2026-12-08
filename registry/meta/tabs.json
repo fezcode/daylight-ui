@@ -1,0 +1,10 @@
+{
+  "name": "tabs",
+  "type": "ui",
+  "title": "Tabs",
+  "description": "Chip-style tabs on a soft wash, with the active one lifted as a white pill.",
+  "category": "navigation",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/tabs.tsx"]
+}

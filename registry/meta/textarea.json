@@ -1,0 +1,10 @@
+{
+  "name": "textarea",
+  "type": "ui",
+  "title": "Textarea",
+  "description": "A multi-line text field that matches Input.",
+  "category": "forms",
+  "dependencies": [],
+  "registryDependencies": ["utils"],
+  "files": ["ui/textarea.tsx"]
+}

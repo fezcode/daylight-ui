@@ -1,0 +1,10 @@
+{
+  "name": "aspect-ratio",
+  "type": "ui",
+  "title": "Aspect ratio",
+  "description": "A box that keeps a fixed width-to-height ratio, rounded and clipped like a card.",
+  "category": "display",
+  "dependencies": ["radix-ui"],
+  "registryDependencies": ["utils"],
+  "files": ["ui/aspect-ratio.tsx"]
+}
