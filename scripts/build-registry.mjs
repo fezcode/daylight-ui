@@ -1,6 +1,6 @@
 // Builds the registry: public/r/registry.json (the index) and one
 // public/r/<name>.json per item, in shadcn's registry-item format so both the
-// daylight CLI and `npx shadcn add <url>` can install from it.
+// sunroom CLI and `npx shadcn add <url>` can install from it.
 //
 //   node scripts/build-registry.mjs            (base URL from REGISTRY_URL,
 //                                              default http://localhost:5199)
@@ -65,7 +65,7 @@ function build() {
   }
   const index = {
     $schema: 'https://ui.shadcn.com/schema/registry.json',
-    name: 'daylight',
+    name: 'sunroom',
     homepage: base,
     items: items.map((i) => ({
       name: i.name,

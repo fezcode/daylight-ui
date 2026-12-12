@@ -1,4 +1,4 @@
-// Code blocks for the docs: a small TSX/CSS highlighter in Daylight's colours,
+// Code blocks for the docs: a small TSX/CSS highlighter in Sunroom's colours,
 // a copy button, an optional file name, and a collapsed state for long files.
 import * as React from 'react';
 import { CheckIcon, CopyIcon } from '@phosphor-icons/react';
@@ -100,11 +100,11 @@ const MANAGERS: Record<string, (c: string) => [Pm, string][]> = {
   install: (c) => [['npm', `npm install ${c}`], ['pnpm', `pnpm add ${c}`], ['yarn', `yarn add ${c}`], ['bun', `bun add ${c}`]],
   create: (c) => [['npm', `npm create ${c}`], ['pnpm', `pnpm create ${c}`], ['yarn', `yarn create ${c}`], ['bun', `bun create ${c}`]],
   // The CLI runs from its tarball URL; npx and pnpm dlx both take one directly.
-  daylight: (c) => [['npm', `npx ${CLI} ${c}`], ['pnpm', `pnpm dlx ${CLI} ${c}`]],
+  sunroom: (c) => [['npm', `npx ${CLI} ${c}`], ['pnpm', `pnpm dlx ${CLI} ${c}`]],
 };
 
 /** One command, shown for each package manager that can run it. */
-export function CommandTabs({ command, kind = 'run' }: { command: string; kind?: 'run' | 'install' | 'create' | 'daylight' }) {
+export function CommandTabs({ command, kind = 'run' }: { command: string; kind?: 'run' | 'install' | 'create' | 'sunroom' }) {
   const managers = MANAGERS[kind]!(command);
   const [pm, setPm] = React.useState<string>('npm');
   const current = (managers.find(([m]) => m === pm) ?? managers[0]!)[1];

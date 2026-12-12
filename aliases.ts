@@ -1,5 +1,5 @@
 // The registry is written with the import paths a project will have after
-// `daylight add` (shadcn's conventions); these aliases point them at the
+// `sunroom add` (shadcn's conventions); these aliases point them at the
 // registry inside this repo. Shared by the docs site and the tests.
 import { fileURLToPath } from 'node:url';
 

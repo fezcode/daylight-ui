@@ -4,7 +4,7 @@ import { Tabs as TabsPrimitive } from 'radix-ui';
 import { cn } from '@/lib/utils';
 
 /*
- * Daylight chips: the list sits on a soft wash, and the active tab is a white
+ * Sunroom chips: the list sits on a soft wash, and the active tab is a white
  * pill lifted off it with a gentle shadow. Arrow keys move between tabs.
  */
 function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Root>) {

@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 /*
  * A white panel with 20px corners and a hairline edge. The header takes an
  * optional action in its top-right corner. As a link (asChild + interactive)
- * it lifts slowly on hover, like a Daylight tile.
+ * it lifts slowly on hover, like a Sunroom tile.
  */
 function Card({
   className,

@@ -3,10 +3,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const css = fs.readFileSync(path.resolve(__dirname, '../styles/daylight.css'), 'utf8');
+const css = fs.readFileSync(path.resolve(__dirname, '../styles/sunroom.css'), 'utf8');
 
-describe('daylight.css', () => {
-  it('defines the Daylight tokens and accents', () => {
+describe('sunroom.css', () => {
+  it('defines the Sunroom tokens and accents', () => {
     for (const token of ['--paper: #faf9f6', '--ink: #16130f', '--terra: #c96442', '--sage: #3f7a5c', '--brass: #e3b65b', '--indigo: #4a54c9'])
       expect(css).toContain(token);
     for (const accent of ['terra', 'sage', 'brass', 'indigo']) expect(css).toContain(`[data-accent="${accent}"]`);

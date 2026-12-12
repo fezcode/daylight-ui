@@ -46,7 +46,7 @@ import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
 /*
- * A full data table on TanStack Table v9 and the Daylight table: one search
+ * A full data table on TanStack Table v9 and the Sunroom table: one search
  * field across every text and number column, sortable headers, row selection
  * with checkboxes, a column menu and quiet pagination underneath.
  *

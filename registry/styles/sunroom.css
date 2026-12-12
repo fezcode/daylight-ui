@@ -1,5 +1,5 @@
-/* Daylight UI theme: the fezcode.studio "Daylight" design for Tailwind v4.
-   Import after Tailwind:  @import "tailwindcss";  @import "./styles/daylight.css";
+/* Sunroom theme: based on the fezcode.studio "Daylight" design for Tailwind v4.
+   Import after Tailwind:  @import "tailwindcss";  @import "./styles/sunroom.css";
 
    Bright, rounded, product-first. Paper and ink, one strong colour per app with
    a tint of it, Bricolage Grotesque for display and Inter for everything else.
@@ -219,7 +219,7 @@
   }
 }
 
-/* Daylight's signature motion: the parts of Shapes, Marquee and Mark. Kept here,
+/* Sunroom's signature motion: the parts of Shapes, Marquee and Mark. Kept here,
    not in the components, so pages work under a strict Content-Security-Policy
    (no inline <style>). Loops are 5 to 64 seconds; everything reads as a still. */
 @layer components {

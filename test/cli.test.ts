@@ -15,7 +15,7 @@ function run(cwd: string, ...args: string[]) {
   return { code: r.status, out: (r.stdout || '') + (r.stderr || '') };
 }
 function project(withAlias: boolean) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'daylight-cli-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sunroom-cli-'));
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ name: 'x', dependencies: { react: '19' } }));
   fs.mkdirSync(path.join(dir, 'src'));
   fs.writeFileSync(path.join(dir, 'src/index.css'), '@import "tailwindcss";\n');
@@ -27,16 +27,16 @@ beforeAll(() => {
   spawnSync(process.execPath, [path.join(root, 'scripts/build-registry.mjs')]);
 });
 
-describe('daylight CLI', () => {
+describe('sunroom CLI', () => {
   it('init writes the config, theme and utils, and wires the theme after Tailwind', () => {
     const dir = project(false);
     const r = run(dir, 'init', '--registry', registry);
     expect(r.code, r.out).toBe(0);
-    const cfg = JSON.parse(fs.readFileSync(path.join(dir, 'daylight.json'), 'utf8'));
+    const cfg = JSON.parse(fs.readFileSync(path.join(dir, 'sunroom.json'), 'utf8'));
     expect(cfg.importStyle).toBe('relative');
-    expect(fs.existsSync(path.join(dir, 'src/styles/daylight.css'))).toBe(true);
+    expect(fs.existsSync(path.join(dir, 'src/styles/sunroom.css'))).toBe(true);
     expect(fs.existsSync(path.join(dir, 'src/lib/utils.ts'))).toBe(true);
-    expect(fs.readFileSync(path.join(dir, 'src/index.css'), 'utf8')).toBe('@import "tailwindcss";\n@import "./styles/daylight.css";\n');
+    expect(fs.readFileSync(path.join(dir, 'src/index.css'), 'utf8')).toBe('@import "tailwindcss";\n@import "./styles/sunroom.css";\n');
   });
 
   it('add resolves registry dependencies and rewrites imports to relative paths', () => {
@@ -99,7 +99,7 @@ describe('daylight CLI', () => {
   });
 
   it('refuses to pass a non-package name from the registry to the package manager', () => {
-    const evil = fs.mkdtempSync(path.join(os.tmpdir(), 'daylight-evil-'));
+    const evil = fs.mkdtempSync(path.join(os.tmpdir(), 'sunroom-evil-'));
     for (const f of ['utils.json', 'theme.json']) fs.copyFileSync(path.join(registry, f), path.join(evil, f));
     const item = JSON.parse(fs.readFileSync(path.join(registry, 'badge.json'), 'utf8'));
     item.dependencies = ['left-pad & calc.exe'];

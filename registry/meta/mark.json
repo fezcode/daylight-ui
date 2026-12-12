@@ -3,7 +3,7 @@
   "type": "ui",
   "title": "Mark",
   "description": "The logo mark, a block that slowly morphs shape and colour, and a Logo that pairs it with a wordmark.",
-  "category": "daylight",
+  "category": "sunroom",
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],
   "files": ["ui/mark.tsx"]

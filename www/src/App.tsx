@@ -78,7 +78,7 @@ export function App() {
       <Header current={route || 'docs'} onSearch={() => setSearching(true)} />
       <Page route={route} />
       <footer className="border-t border-line">
-        <div className="mx-auto max-w-[1440px] px-4 py-8 text-sm text-soft sm:px-6">Daylight UI, in the style of fezcode.studio. Built with its own components.</div>
+        <div className="mx-auto max-w-[1440px] px-4 py-8 text-sm text-soft sm:px-6">Sunroom, in the style of fezcode.studio. Built with its own components.</div>
       </footer>
       <Search open={searching} onOpenChange={setSearching} />
     </TooltipProvider>

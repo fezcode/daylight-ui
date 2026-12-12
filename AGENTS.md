@@ -1,8 +1,8 @@
-# Daylight UI: agent instructions
+# Sunroom: agent instructions
 
-Daylight UI is a shadcn-style component framework in the fezcode.studio "Daylight" design
+Sunroom is a shadcn-style component framework based on the fezcode.studio "Daylight" design
 (see `D:\Workhammer\fezcode.studio\landing\DESIGN.md`) and fezcodex's Studio theme. Components are
-copied into projects as source by the `daylight` CLI (or `npx shadcn add <url>`).
+copied into projects as source by the `sunroom` CLI (or `npx shadcn add <url>`).
 
 ## Layout
 
@@ -12,9 +12,9 @@ copied into projects as source by the `daylight` CLI (or `npx shadcn add <url>`)
 | `registry/meta/<name>.json` | Registry entry: name, type, title, description, category, dependencies, registryDependencies, files. |
 | `registry/demos/<name>.tsx` | `export default function <Name>Demo()`: the docs example. Realistic copy. |
 | `registry/tests/<name>.test.tsx` | Vitest + Testing Library tests, including an axe check of the demo. |
-| `registry/lib/utils.ts`, `registry/styles/daylight.css` | `cn()` and the theme. |
+| `registry/lib/utils.ts`, `registry/styles/sunroom.css` | `cn()` and the theme. |
 | `scripts/` | `build-registry.mjs` (writes `public/r/*.json`), `check-registry.mjs`. |
-| `cli/index.mjs` | The `daylight` CLI. |
+| `cli/index.mjs` | The `sunroom` CLI. |
 | `www/` | Docs site; discovers components from the registry automatically. |
 | `e2e/` | End-to-end test: fresh app, CLI install, build, browser. |
 
@@ -55,7 +55,7 @@ copied into projects as source by the `daylight` CLI (or `npx shadcn add <url>`)
 }
 ```
 
-Categories: `daylight` (signature pieces), `actions`, `forms`, `data`, `display`, `layout`, `overlays`, `navigation`, `feedback`, `blocks`.
+Categories: `sunroom` (signature pieces), `actions`, `forms`, `data`, `display`, `layout`, `overlays`, `navigation`, `feedback`, `blocks`.
 `dependencies` must list exactly the npm packages the file imports (not react); `registryDependencies` exactly the
 `@/components/ui/*` and `@/lib/utils` (as `utils`) it imports. `npm run test:registry` enforces this.
 

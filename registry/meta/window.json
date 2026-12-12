@@ -3,7 +3,7 @@
   "type": "ui",
   "title": "Window",
   "description": "A small white preview window with dots, rows and a when pill, for showing what an app does on a tile.",
-  "category": "daylight",
+  "category": "sunroom",
   "dependencies": [],
   "registryDependencies": ["utils"],
   "files": ["ui/window.tsx"]

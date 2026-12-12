@@ -1,7 +1,7 @@
-// Packs the CLI as a tiny dependency-free npm package, dist/daylight.tgz, so it
+// Packs the CLI as a tiny dependency-free npm package, dist/sunroom.tgz, so it
 // can be served next to the docs and run without publishing to npm:
 //
-//   npx https://fezcode.com/daylight-ui/daylight.tgz add button
+//   npx https://fezcode.com/sunroom/sunroom.tgz add button
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
-const work = fs.mkdtempSync(path.join(os.tmpdir(), 'daylight-cli-'));
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'sunroom-cli-'));
 const { version } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 
 fs.copyFileSync(path.join(root, 'cli', 'index.mjs'), path.join(work, 'index.mjs'));
@@ -18,11 +18,11 @@ fs.writeFileSync(
   path.join(work, 'package.json'),
   JSON.stringify(
     {
-      name: 'daylight',
+      name: 'sunroom',
       version,
-      description: 'Copy Daylight UI components into your project.',
+      description: 'Copy Sunroom components into your project.',
       type: 'module',
-      bin: { daylight: 'index.mjs' },
+      bin: { sunroom: 'index.mjs' },
       files: ['index.mjs'],
       engines: { node: '>=18' },
     },
@@ -36,6 +36,6 @@ const name = execFileSync(npm, ['pack', '--silent', '--pack-destination', out], 
   .split('\n')
   .pop();
 fs.mkdirSync(out, { recursive: true });
-fs.renameSync(path.join(out, name), path.join(out, 'daylight.tgz'));
+fs.renameSync(path.join(out, name), path.join(out, 'sunroom.tgz'));
 fs.rmSync(work, { recursive: true, force: true });
-console.log(`cli: dist/daylight.tgz (daylight ${version})`);
+console.log(`cli: dist/sunroom.tgz (sunroom ${version})`);

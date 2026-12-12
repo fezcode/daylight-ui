@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
  * (-z-10, so give the tile `isolate`). The colour is `--tile-tone` when a tile
  * sets it, otherwise ink; pass a text colour class to override. Loops run 5 to
  * 64 seconds, and prefers-reduced-motion leaves a still picture. The motion
- * lives in the theme (daylight.css), so it works under a strict CSP.
+ * lives in the theme (sunroom.css), so it works under a strict CSP.
  */
 
 type ShapesKind = 'orbit' | 'drops' | 'branch' | 'blobs';

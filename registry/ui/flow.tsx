@@ -3,7 +3,7 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 /*
- * Flow: the slowly moving abstract colour field that is Daylight's memorable
+ * Flow: the slowly moving abstract colour field that is Sunroom's memorable
  * thing. Use it on one or two surfaces per screen at most; everything else
  * stays flat.
  *

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// daylight: copy Daylight UI components into your project, shadcn-style.
+// sunroom: copy Sunroom components into your project, shadcn-style.
 //
-//   daylight init [--registry <url|dir>] [--yes] [--no-install]
-//   daylight add <name...> | --all [--blocks] [--overwrite] [--dry-run] [--no-install]
-//   daylight list
+//   sunroom init [--registry <url|dir>] [--yes] [--no-install]
+//   sunroom add <name...> | --all [--blocks] [--overwrite] [--dry-run] [--no-install]
+//   sunroom list
 //
 // Components are copied as source you own. Imports are rewritten to your
 // project's "@/" alias if it has one, otherwise to relative paths.
@@ -11,8 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const CONFIG = 'daylight.json';
-const DEFAULT_REGISTRY = process.env.DAYLIGHT_REGISTRY || 'https://fezcode.com/daylight-ui/r';
+const CONFIG = 'sunroom.json';
+const DEFAULT_REGISTRY = process.env.SUNROOM_REGISTRY || 'https://fezcode.com/sunroom/r';
 
 const c = {
   dim: (s) => `\x1b[2m${s}\x1b[0m`,
@@ -23,7 +23,7 @@ const c = {
 };
 const say = (...a) => console.log(...a);
 const fail = (msg) => {
-  console.error(c.red('daylight: ') + msg);
+  console.error(c.red('sunroom: ') + msg);
   process.exit(1);
 };
 
@@ -73,7 +73,7 @@ async function resolve(source, names) {
     if (seen.has(name)) return;
     seen.set(name, true);
     const item = await readRegistry(source, name);
-    if (!item) fail(`no component called "${name}"${from ? ` (needed by ${from})` : ''}. Run "daylight list".`);
+    if (!item) fail(`no component called "${name}"${from ? ` (needed by ${from})` : ''}. Run "sunroom list".`);
     for (const d of item.registryDependencies || []) await visit(depName(d), name);
     order.push(item);
   }
@@ -110,7 +110,7 @@ function detectPackageManager(cwd) {
 
 function loadConfig(cwd) {
   const file = path.join(cwd, CONFIG);
-  if (!fs.existsSync(file)) fail(`no ${CONFIG} here. Run "daylight init" first.`);
+  if (!fs.existsSync(file)) fail(`no ${CONFIG} here. Run "sunroom init" first.`);
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
@@ -205,7 +205,7 @@ async function init(cwd, args) {
   const cssCandidates = ['index.css', 'app.css', 'globals.css', 'styles.css', 'main.css'].map((f) => path.posix.join(src, f));
   const css = cssCandidates.find((f) => fs.existsSync(path.join(cwd, f))) || path.posix.join(src, 'index.css');
   const cfg = {
-    $schema: 'https://daylight.fezcode.studio/schema.json',
+    $schema: 'https://sunroom.fezcode.studio/schema.json',
     registry: args.registry ? (/^https?:/.test(args.registry) ? args.registry : path.resolve(args.registry)) : DEFAULT_REGISTRY,
     importStyle: detectAlias(cwd) ? 'alias' : 'relative',
     css,
@@ -226,17 +226,17 @@ async function init(cwd, args) {
 
   // Wire the theme into the stylesheet, after Tailwind.
   const cssAbs = path.join(cwd, css);
-  const themeImport = `@import "./${path.posix.relative(path.posix.dirname(css), path.posix.join(cfg.paths.styles, 'daylight.css'))}";`;
+  const themeImport = `@import "./${path.posix.relative(path.posix.dirname(css), path.posix.join(cfg.paths.styles, 'sunroom.css'))}";`;
   let text = fs.existsSync(cssAbs) ? fs.readFileSync(cssAbs, 'utf8') : '';
-  if (!text.includes('daylight.css')) {
+  if (!text.includes('sunroom.css')) {
     if (!/@import\s+["']tailwindcss["']/.test(text)) text = `@import "tailwindcss";\n${text}`;
     text = text.replace(/(@import\s+["']tailwindcss["'];?)/, `$1\n${themeImport}`);
     fs.mkdirSync(path.dirname(cssAbs), { recursive: true });
     fs.writeFileSync(cssAbs, text);
-    say(`${c.green('✓')} added the Daylight theme to ${css}`);
+    say(`${c.green('✓')} added the Sunroom theme to ${css}`);
   }
   install(cwd, ['tailwindcss'], args);
-  say(`\n${c.bold('Ready.')} Add components with ${c.bold('daylight add button dialog')} or ${c.bold('daylight add --all')}.`);
+  say(`\n${c.bold('Ready.')} Add components with ${c.bold('sunroom add button dialog')} or ${c.bold('sunroom add --all')}.`);
   say(c.dim('Tailwind v4 must be set up in your bundler (for Vite: @tailwindcss/vite).'));
 }
 
@@ -248,7 +248,7 @@ async function add(cwd, args) {
     if (!index) fail('the registry has no index (registry.json).');
     names = index.items.filter((i) => i.type === 'registry:ui' || (args.blocks && i.type === 'registry:block')).map((i) => i.name);
   }
-  if (!names.length) fail('say which components to add, e.g. "daylight add button", or use --all.');
+  if (!names.length) fail('say which components to add, e.g. "sunroom add button", or use --all.');
   const { items, wrote } = await addItems(cwd, cfg, names, args);
   say(`${c.green('✓')} ${items.length} item(s) resolved, ${wrote} file(s) ${args['dry-run'] ? 'would change' : 'written'}.`);
 }
@@ -269,12 +269,12 @@ async function list(cwd) {
 const args = parseArgs(process.argv.slice(2));
 const cwd = path.resolve(args.cwd || process.cwd());
 const cmd = args._[0];
-const help = `daylight: Daylight UI components, copied into your project.
+const help = `sunroom: Sunroom components, copied into your project.
 
-  daylight init [--registry <url|dir>] [--yes]   set up the theme and helpers
-  daylight add <name...> | --all [--blocks]      copy components (and blocks) in
+  sunroom init [--registry <url|dir>] [--yes]   set up the theme and helpers
+  sunroom add <name...> | --all [--blocks]      copy components (and blocks) in
        [--overwrite] [--dry-run] [--no-install]
-  daylight list                                  show what's available`;
+  sunroom list                                  show what's available`;
 
 if (cmd === 'init') await init(cwd, args);
 else if (cmd === 'add') await add(cwd, args);

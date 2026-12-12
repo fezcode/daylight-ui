@@ -2,7 +2,7 @@
   "name": "typography",
   "type": "ui",
   "title": "Typography",
-  "description": "A Prose wrapper that styles rendered Markdown in Daylight, plus heading, lead and muted text pieces.",
+  "description": "A Prose wrapper that styles rendered Markdown in Sunroom, plus heading, lead and muted text pieces.",
   "category": "display",
   "dependencies": ["radix-ui"],
   "registryDependencies": ["utils"],

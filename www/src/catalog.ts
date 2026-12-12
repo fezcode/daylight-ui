@@ -24,11 +24,11 @@ const sources = import.meta.glob<string>(
 );
 const demoSources = import.meta.glob<string>('../../registry/demos/*.tsx', { eager: true, query: '?raw', import: 'default' });
 
-export const CATEGORY_ORDER = ['foundation', 'blocks', 'daylight', 'actions', 'forms', 'data', 'display', 'layout', 'overlays', 'navigation', 'feedback'];
+export const CATEGORY_ORDER = ['foundation', 'blocks', 'sunroom', 'actions', 'forms', 'data', 'display', 'layout', 'overlays', 'navigation', 'feedback'];
 
 export const CATEGORY_LABEL: Record<string, string> = {
   foundation: 'Foundation',
-  daylight: 'Daylight',
+  sunroom: 'Sunroom',
   actions: 'Actions',
   forms: 'Forms',
   data: 'Data',

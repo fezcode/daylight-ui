@@ -2,8 +2,8 @@
   "name": "tile",
   "type": "ui",
   "title": "Tile",
-  "description": "The signature Daylight block: one app in one colour, with a pill, a big display title and a slow lift as a link.",
-  "category": "daylight",
+  "description": "The signature Sunroom block: one app in one colour, with a pill, a big display title and a slow lift as a link.",
+  "category": "sunroom",
   "dependencies": ["radix-ui", "class-variance-authority"],
   "registryDependencies": ["utils"],
   "files": ["ui/tile.tsx"]

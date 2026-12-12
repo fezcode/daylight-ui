@@ -1,11 +1,11 @@
 {
-  "name": "daylight-ui",
+  "name": "sunroom",
   "version": "0.1.0",
   "private": true,
-  "description": "Daylight UI: copy-in React components in the fezcode.studio Daylight style, shadcn-style.",
+  "description": "Sunroom: copy-in React components in the style of fezcode.studio, shadcn-style.",
   "type": "module",
   "bin": {
-    "daylight": "cli/index.mjs"
+    "sunroom": "cli/index.mjs"
   },
   "scripts": {
     "dev": "vite --config www/vite.config.ts",

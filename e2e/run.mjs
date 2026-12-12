@@ -3,7 +3,7 @@
 //  1. Build the registry and serve it over HTTP (a tiny built-in server).
 //  2. Scaffold a brand-new Vite + React + TypeScript + Tailwind v4 app (no "@/"
 //     alias, so the CLI must rewrite imports to relative paths).
-//  3. `daylight init`, then `daylight add --all --blocks`, with real npm installs.
+//  3. `sunroom init`, then `sunroom add --all --blocks`, with real npm installs.
 //  4. Copy every demo in, wired to the *installed* components; typecheck and
 //     production-build the app.
 //  5. Open it in Chrome: every demo renders without errors, the theme is applied
@@ -88,7 +88,7 @@ try {
       'package.json',
       JSON.stringify(
         {
-          name: 'daylight-e2e-app',
+          name: 'sunroom-e2e-app',
           private: true,
           type: 'module',
           scripts: { build: 'vite build' },
@@ -129,20 +129,20 @@ try {
       ),
     );
     write('vite.config.ts', "import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\nimport tailwindcss from '@tailwindcss/vite';\n\nexport default defineConfig({ plugins: [react(), tailwindcss()] });\n");
-    write('index.html', '<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Daylight e2e</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>\n');
+    write('index.html', '<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Sunroom e2e</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>\n');
     write('src/index.css', '@import "tailwindcss";\n');
     write('src/main.tsx', "import { createRoot } from 'react-dom/client';\nimport './index.css';\nimport { App } from './App';\n\ncreateRoot(document.getElementById('root')!).render(<App />);\n");
     write('src/App.tsx', 'export function App() { return null; }\n');
     run('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: app });
   });
 
-  await step('daylight init (from the HTTP registry)', () => {
+  await step('sunroom init (from the HTTP registry)', () => {
     const out = run('node', [path.join(root, 'cli/index.mjs'), 'init', '--registry', REGISTRY, '--cwd', app]);
-    const cfg = JSON.parse(fs.readFileSync(path.join(app, 'daylight.json'), 'utf8'));
+    const cfg = JSON.parse(fs.readFileSync(path.join(app, 'sunroom.json'), 'utf8'));
     if (cfg.importStyle !== 'relative') throw new Error(`expected relative imports for an app without "@/", got ${cfg.importStyle}`);
-    for (const f of ['src/styles/daylight.css', 'src/lib/utils.ts']) if (!fs.existsSync(path.join(app, f))) throw new Error(`init did not write ${f}`);
+    for (const f of ['src/styles/sunroom.css', 'src/lib/utils.ts']) if (!fs.existsSync(path.join(app, f))) throw new Error(`init did not write ${f}`);
     const css = fs.readFileSync(path.join(app, 'src/index.css'), 'utf8');
-    if (!/@import "tailwindcss";\s*@import "\.\/styles\/daylight\.css";/.test(css)) throw new Error('theme not imported after Tailwind:\n' + css);
+    if (!/@import "tailwindcss";\s*@import "\.\/styles\/sunroom\.css";/.test(css)) throw new Error('theme not imported after Tailwind:\n' + css);
     const pkg = JSON.parse(fs.readFileSync(path.join(app, 'package.json'), 'utf8'));
     for (const d of ['clsx', 'tailwind-merge', '@fontsource-variable/inter']) if (!pkg.dependencies?.[d]) throw new Error(`init did not install ${d}`);
     return out.includes('Ready.') ? 'theme, utils and fonts installed' : '';
@@ -150,7 +150,7 @@ try {
 
   let installed = [];
   let blocks = [];
-  await step('daylight add --all --blocks', () => {
+  await step('sunroom add --all --blocks', () => {
     run('node', [path.join(root, 'cli/index.mjs'), 'add', '--all', '--blocks', '--cwd', app]);
     const index = JSON.parse(fs.readFileSync(path.join(root, 'public/r/registry.json'), 'utf8'));
     installed = index.items.filter((i) => i.type === 'registry:ui').map((i) => i.name);
@@ -204,7 +204,7 @@ try {
         '  const body = (',
         // Realistic phone padding: 16px page and frame padding below sm (about 326px for a demo at 390px).
         '    <main className="mx-auto flex max-w-5xl flex-col gap-10 p-4 sm:p-8">',
-        '      <h1 className="text-5xl">Daylight e2e</h1>',
+        '      <h1 className="text-5xl">Sunroom e2e</h1>',
         '      {demos.map(([name, Demo]) => (',
         '        <section key={name} data-demo={name} aria-label={name} className="flex flex-col gap-4">',
         '          <h2 className="text-2xl">{name}</h2>',
@@ -258,7 +258,7 @@ try {
       if (empty.length) throw new Error('demos rendered nothing: ' + empty.join(', '));
       notes.push(`${rendered.length} demos rendered`);
 
-      // Theme: fonts, colours, radii come from daylight.css.
+      // Theme: fonts, colours, radii come from sunroom.css.
       const theme = await page.evaluate(() => {
         const h1 = getComputedStyle(document.querySelector('h1'));
         const btn = document.querySelector('[data-slot="button"]');

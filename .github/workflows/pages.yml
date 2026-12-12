@@ -2,7 +2,7 @@ name: Docs and registry
 
 # Builds the docs, the registry and the CLI tarball, and publishes them with
 # GitHub Pages. As a project site of the fezcode account it is served at
-# https://fezcode.com/daylight-ui/ (the account's custom domain).
+# https://fezcode.com/sunroom/ (the account's custom domain).
 
 on:
   push:
@@ -40,8 +40,8 @@ jobs:
 
       - name: Build the site
         env:
-          REGISTRY_URL: https://fezcode.com/daylight-ui
-          DOCS_BASE: /daylight-ui/
+          REGISTRY_URL: https://fezcode.com/sunroom
+          DOCS_BASE: /sunroom/
         run: npm run build:site
 
       - uses: actions/upload-pages-artifact@v3

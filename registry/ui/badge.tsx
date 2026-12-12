@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 /*
- * The Daylight pill: fully round, small and semibold. Neutral sits on paper,
+ * The Sunroom pill: fully round, small and semibold. Neutral sits on paper,
  * the app colours use their tint with readable ink, light sits on a tint or a
  * colour field. One colour per surface; danger is for errors only.
  */

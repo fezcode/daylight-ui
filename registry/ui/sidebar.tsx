@@ -77,7 +77,7 @@ function SidebarProvider({
   defaultOpen = true,
   open: openProp,
   onOpenChange,
-  storageKey = 'daylight-sidebar',
+  storageKey = 'sunroom-sidebar',
   keyboardShortcut = true,
   className,
   children,

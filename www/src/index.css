@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "../../registry/styles/daylight.css";
+@import "../../registry/styles/sunroom.css";
 
 /* Components and demos live outside the docs app's root. */
 @source "../../registry";

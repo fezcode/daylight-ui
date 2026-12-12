@@ -156,7 +156,7 @@ export function Header({ current, onSearch }: { current: string; onSearch: () =>
           </SheetTrigger>
           <SheetContent side="left" className="w-[300px] overflow-y-auto">
             <SheetHeader>
-              <SheetTitle>Daylight UI</SheetTitle>
+              <SheetTitle>Sunroom</SheetTitle>
               <SheetDescription>Guides, blocks and components.</SheetDescription>
             </SheetHeader>
             <div className="mt-4">
@@ -165,8 +165,8 @@ export function Header({ current, onSearch }: { current: string; onSearch: () =>
           </SheetContent>
         </Sheet>
         <Logo asChild markSize={22} className="text-[18px]">
-          <a href="#/docs" aria-label="Daylight UI, documentation home">
-            Daylight UI
+          <a href="#/docs" aria-label="Sunroom, documentation home">
+            Sunroom
           </a>
         </Logo>
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">

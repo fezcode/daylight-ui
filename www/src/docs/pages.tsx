@@ -135,7 +135,7 @@ export function IntroductionPage() {
   const linkCard = 'flex flex-col gap-1 rounded-card bg-panel p-5 no-underline shadow-[inset_0_0_0_1px_var(--line)] transition-transform duration-500 ease-day hover:-translate-y-1';
   return (
     <DocsShell current="docs" toc={[['what', 'What it is'], ['principles', 'Principles'], ['next', 'Where to next']]}>
-      <PageHeader trail={[['Docs', 'docs'], ['Introduction']]} title="Introduction" description="Daylight UI is a set of React components in the fezcode.studio Daylight style. You copy them into your project and they become your code." />
+      <PageHeader trail={[['Docs', 'docs'], ['Introduction']]} title="Introduction" description="Sunroom is a set of React components in the style of fezcode.studio. You copy them into your project and they become your code." />
       <Flow palette="hero" className="mb-10 flex min-h-56 flex-col justify-end gap-2 rounded-tile p-8">
         <p className="font-display text-[clamp(28px,4vw,42px)] leading-none font-bold tracking-display">
           {components.length} components, {blockItems.length} blocks.
@@ -144,12 +144,12 @@ export function IntroductionPage() {
       </Flow>
       <Section id="what" title="What it is">
         <P>
-          This is not a component library you install as a dependency. It works like shadcn/ui: the <Code>daylight</Code> CLI copies each
+          This is not a component library you install as a dependency. It works like shadcn/ui: the <Code>sunroom</Code> CLI copies each
           component's source into your project, with the theme that makes it look like fezcode.studio. Change anything; nothing updates
           underneath you.
         </P>
         <P>
-          Components are built on Radix primitives for accessibility, styled with Tailwind v4 and the Daylight tokens, and use Phosphor icons.
+          Components are built on Radix primitives for accessibility, styled with Tailwind v4 and the Sunroom tokens, and use Phosphor icons.
           The registry also speaks shadcn's format, so <Code>npx shadcn add</Code> works with it too.
         </P>
         <P>
@@ -198,7 +198,7 @@ export function IntroductionPage() {
 export function InstallationPage() {
   return (
     <DocsShell current="docs/installation" toc={[['vite', 'Vite'], ['aliases', 'Path aliases'], ['shadcn', 'With the shadcn CLI']]}>
-      <PageHeader trail={[['Docs', 'docs'], ['Installation']]} title="Installation" description="Set up a React project with Tailwind v4, add the Daylight theme and copy in the components you need." />
+      <PageHeader trail={[['Docs', 'docs'], ['Installation']]} title="Installation" description="Set up a React project with Tailwind v4, add the Sunroom theme and copy in the components you need." />
       <Section id="vite" title="Vite">
         <Steps>
           <Step title="Create a project">
@@ -214,12 +214,12 @@ export function InstallationPage() {
               code={`import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\nimport tailwindcss from '@tailwindcss/vite';\n\nexport default defineConfig({\n  plugins: [react(), tailwindcss()],\n});`}
             />
           </Step>
-          <Step title="Run daylight init">
-            <P>It writes daylight.json, adds the theme and the cn() helper, imports the theme after Tailwind and installs the fonts.</P>
-            <CommandTabs kind="daylight" command="init" />
+          <Step title="Run sunroom init">
+            <P>It writes sunroom.json, adds the theme and the cn() helper, imports the theme after Tailwind and installs the fonts.</P>
+            <CommandTabs kind="sunroom" command="init" />
           </Step>
           <Step title="Add components">
-            <CommandTabs kind="daylight" command="add button dialog select" />
+            <CommandTabs kind="sunroom" command="add button dialog select" />
             <P>Each component brings its dependencies. Add everything with --all, and the page blocks with --blocks.</P>
           </Step>
           <Step title="Use them">
@@ -262,7 +262,7 @@ const TONES = [
 export function ThemingPage() {
   return (
     <DocsShell current="docs/theming" toc={[['colours', 'Colours'], ['accents', 'Accents'], ['shape', 'Shape'], ['type', 'Type'], ['motion', 'Motion'], ['tokens', 'Tokens']]}>
-      <PageHeader trail={[['Docs', 'docs'], ['Theming']]} title="Theming" description="The Daylight tokens live in one CSS file as Tailwind v4 theme values. Change them there and every component follows." />
+      <PageHeader trail={[['Docs', 'docs'], ['Theming']]} title="Theming" description="The Sunroom tokens live in one CSS file as Tailwind v4 theme values. Change them there and every component follows." />
       <Section id="colours" title="Colours">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {SWATCHES.map(([name, cls, use]) => (
@@ -335,7 +335,7 @@ export function ThemingPage() {
         </P>
       </Section>
       <Section id="tokens" title="Tokens">
-        <CodeBlock title="src/styles/daylight.css" language="css" collapsible code={sourceFor('styles/daylight.css')} />
+        <CodeBlock title="src/styles/sunroom.css" language="css" collapsible code={sourceFor('styles/sunroom.css')} />
       </Section>
     </DocsShell>
   );
@@ -343,10 +343,10 @@ export function ThemingPage() {
 
 export function CliPage() {
   const rows: [string, string][] = [
-    ['daylight init', 'Write daylight.json, add the theme and utilities, wire the theme into your CSS after Tailwind.'],
-    ['daylight add <name...>', 'Copy components in, with everything they depend on.'],
-    ['daylight add --all', 'Every component. Add --blocks for the page blocks too.'],
-    ['daylight list', 'Show what the registry offers, by category.'],
+    ['sunroom init', 'Write sunroom.json, add the theme and utilities, wire the theme into your CSS after Tailwind.'],
+    ['sunroom add <name...>', 'Copy components in, with everything they depend on.'],
+    ['sunroom add --all', 'Every component. Add --blocks for the page blocks too.'],
+    ['sunroom list', 'Show what the registry offers, by category.'],
   ];
   const flags: [string, string][] = [
     ['--registry <url|dir>', 'Where components come from (init). A URL or a local folder.'],
@@ -378,19 +378,19 @@ export function CliPage() {
     </div>
   );
   return (
-    <DocsShell current="docs/cli" toc={[['commands', 'Commands'], ['flags', 'Flags'], ['config', 'daylight.json']]}>
+    <DocsShell current="docs/cli" toc={[['commands', 'Commands'], ['flags', 'Flags'], ['config', 'sunroom.json']]}>
       <PageHeader trail={[['Docs', 'docs'], ['CLI']]} title="CLI" description="Copy components and blocks into your project. It never overwrites your changes unless you ask." />
       <Section id="commands" title="Commands">
         <P>
           The CLI isn't published to npm. It is a single file with no dependencies, served from this site, and npx runs it straight from its
-          address: <Code>npx {CLI} add button</Code>. The commands below write <Code>daylight</Code> for short.
+          address: <Code>npx {CLI} add button</Code>. The commands below write <Code>sunroom</Code> for short.
         </P>
         {table(rows, ['Command', 'What it does'])}
       </Section>
       <Section id="flags" title="Flags">{table(flags, ['Flag', 'Meaning'])}</Section>
-      <Section id="config" title="daylight.json">
+      <Section id="config" title="sunroom.json">
         <CodeBlock
-          title="daylight.json"
+          title="sunroom.json"
           code={`{\n  "registry": "https://your-registry/r",\n  "importStyle": "relative",\n  "css": "src/index.css",\n  "paths": {\n    "components": "src/components/ui",\n    "lib": "src/lib",\n    "hooks": "src/hooks",\n    "blocks": "src/components/blocks",\n    "styles": "src/styles"\n  }\n}`}
         />
       </Section>
@@ -497,7 +497,7 @@ export function ComponentPage({ item }: { item: Meta }) {
             <TabsTrigger value="manual">Manual</TabsTrigger>
           </TabsList>
           <TabsContent value="cli" className="flex flex-col gap-3">
-            <CommandTabs kind="daylight" command={`add ${item.name}`} />
+            <CommandTabs kind="sunroom" command={`add ${item.name}`} />
             <p className="text-sm text-soft">
               Or with the shadcn CLI: <Code>npx shadcn@latest add {REGISTRY}/{item.name}.json</Code>
             </p>
@@ -526,7 +526,7 @@ export function ComponentPage({ item }: { item: Meta }) {
               )}
               {regDeps.length > 0 && (
                 <Step title="Add the components it uses">
-                  <CommandTabs kind="daylight" command={`add ${regDeps.join(' ')}`} />
+                  <CommandTabs kind="sunroom" command={`add ${regDeps.join(' ')}`} />
                 </Step>
               )}
               <Step title="Copy the source into your project">
@@ -607,7 +607,7 @@ function BlockFrame({ item, height = 720 }: { item: Meta; height?: number }) {
 export function BlocksIndexPage() {
   return (
     <DocsShell current="blocks">
-      <PageHeader trail={[['Docs', 'docs'], ['Blocks']]} title="Blocks" description="Whole pages built only from Daylight components. Install one with daylight add and make it yours." />
+      <PageHeader trail={[['Docs', 'docs'], ['Blocks']]} title="Blocks" description="Whole pages built only from Sunroom components. Install one with sunroom add and make it yours." />
       <div className="flex flex-col gap-16">
         {blockItems.map((b) => (
           <section key={b.name} aria-labelledby={`block-${b.name}`} className="flex flex-col gap-4">
@@ -620,7 +620,7 @@ export function BlocksIndexPage() {
                 </h2>
                 <p className="max-w-[60ch] text-soft">{b.description}</p>
               </div>
-              <code className="rounded-small bg-sunken px-2.5 py-1 font-mono text-[13px]">daylight add {b.name}</code>
+              <code className="rounded-small bg-sunken px-2.5 py-1 font-mono text-[13px]">sunroom add {b.name}</code>
             </div>
             <BlockFrame item={b} height={560} />
           </section>
@@ -642,7 +642,7 @@ export function BlockPage({ item }: { item: Meta }) {
         <BlockFrame item={item} />
       </section>
       <Section id="installation" title="Installation">
-        <CommandTabs kind="daylight" command={`add ${item.name}`} />
+        <CommandTabs kind="sunroom" command={`add ${item.name}`} />
         <p className="text-sm text-soft">
           Brings in {item.registryDependencies.filter((d) => d !== 'utils').length} components and installs to components/blocks/{item.name}.tsx.
         </p>

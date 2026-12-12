@@ -11,7 +11,7 @@ import {
 import { cn } from '@/lib/utils';
 
 /*
- * Recharts in Daylight colours. ChartContainer takes a config of series,
+ * Recharts in Sunroom colours. ChartContainer takes a config of series,
  * {key: {label, color}}, and sets --color-<key> on itself, so series use
  * fill="var(--color-done)". Without a colour, series take the app colours in
  * order: terra, sage, brass, indigo, then ink. Axis ticks are soft 12px text,
@@ -28,7 +28,7 @@ type ChartConfig = Record<
   {
     /** The series name in tooltips, legends and the hidden table. */
     label?: React.ReactNode;
-    /** Any CSS colour; defaults to the next Daylight app colour. */
+    /** Any CSS colour; defaults to the next Sunroom app colour. */
     color?: string;
   }
 >;

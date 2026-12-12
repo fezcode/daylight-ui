@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 /*
- * The signature Daylight tile: one app, one colour. A big soft block in the
+ * The signature Sunroom tile: one app, one colour. A big soft block in the
  * app's tint with a pill, a large display title and a short line of copy.
  *
  * It sets --tile-tint, --tile-tone and --tile-ink so children can follow the

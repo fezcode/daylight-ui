@@ -5,7 +5,7 @@ import { XIcon } from '@phosphor-icons/react';
 import { cn } from '@/lib/utils';
 
 /*
- * A white sheet on a soft ink veil, 32px corners like a Daylight tile. It rises
+ * A white sheet on a soft ink veil, 32px corners like a Sunroom tile. It rises
  * in gently and goes quickly. Focus is trapped, Escape and the veil close it,
  * and focus returns to whatever opened it.
  */

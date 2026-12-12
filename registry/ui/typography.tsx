@@ -4,7 +4,7 @@ import { Slot } from 'radix-ui';
 import { cn } from '@/lib/utils';
 
 /*
- * Prose styles rendered Markdown or HTML you don't control in Daylight: display
+ * Prose styles rendered Markdown or HTML you don't control in Sunroom: display
  * headings with tight tracking, 17px Inter at a relaxed 1.7, ink links with an
  * accent underline, accent list markers, a terra rule on quotes, code on a
  * sunken chip and code blocks in ink. Everything is a descendant selector on

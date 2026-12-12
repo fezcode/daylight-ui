@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
  * tap the veil to close. It is a dialog: focus moves inside and is trapped,
  * and returns to what opened it.
  *
- * Vaul leaves focus on the trigger by default; Daylight moves it into the
+ * Vaul leaves focus on the trigger by default; Sunroom moves it into the
  * drawer. Pass autoFocus={false} if the first control is a text field and you
  * don't want the keyboard to pop up.
  */

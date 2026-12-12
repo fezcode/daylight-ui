@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 /*
- * A segmented control in the Daylight chip style. With type="single" it behaves
+ * A segmented control in the Sunroom chip style. With type="single" it behaves
  * like a set of radios; with type="multiple" each item toggles on its own. The
  * pressed items take the accent tint. Arrow keys move between items, Enter and
  * Space press them.
